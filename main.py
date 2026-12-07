@@ -1,9 +1,10 @@
+import os
 import requests
 from send_email import send_email
 
 topic = "tesla"
-api_key = "REMOVED_API_KEY"
-url = f"https://newsapi.org/v2/everything?q={topic}&from=2024-02-03&sortBy=publishedAt&apiKey=REMOVED_API_KEY&language=en"
+api_key = os.getenv("NEWS_API_KEY")
+url = f"https://newsapi.org/v2/everything?q={topic}&from=2024-02-03&sortBy=publishedAt&apiKey={api_key}&language=en"
 
 #Make a request 
 request = requests.get(url)
